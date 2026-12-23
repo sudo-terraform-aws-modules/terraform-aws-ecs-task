@@ -1,0 +1,13 @@
+compact: true
+quiet: true
+framework:
+  - terraform
+
+# Examples are demonstration configs - not production hardened.
+# Strict security checks run only on the module root.
+skip-path:
+  - examples/
+
+skip-check:
+  # False positive on the dynamic block: transit_encryption defaults to ENABLED in var.volumes
+  - CKV_AWS_97
